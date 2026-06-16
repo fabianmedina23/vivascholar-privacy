@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — VivaScholar</title>
+  <meta name="description" content="Privacy policy for the VivaScholar Chrome extension." />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --border: #E8E0D5;
+      --ink: #1A1614;
+      --ink-2: #7A6E65;
+      --accent: #8B0E04;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'SF Pro Text', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      font-size: 16px;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 48px 24px 96px;
+    }
+    h1 {
+      font-family: 'Freight Display Pro', 'Playfair Display', Georgia, serif;
+      font-size: 34px;
+      line-height: 1.15;
+      margin: 0 0 4px;
+    }
+    h2 {
+      font-family: 'Freight Display Pro', 'Playfair Display', Georgia, serif;
+      font-size: 22px;
+      margin: 40px 0 12px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .updated {
+      color: var(--ink-2);
+      font-size: 14px;
+      margin: 0 0 32px;
+    }
+    a { color: var(--accent); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 15px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { background: #FDF0E6; font-weight: 600; }
+    code {
+      background: #F1EBE2;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9em;
+    }
+    ul { padding-left: 22px; }
+    li { margin: 6px 0; }
+    .tldr {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 20px;
+      margin: 24px 0;
+    }
+    footer {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      color: var(--ink-2);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Privacy Policy for VivaScholar</h1>
+    <p class="updated">Last updated: June 11, 2026</p>
+
+    <p>VivaScholar ("we", "us", "the extension") is a Chrome browser extension that helps
+      students discover scholarships, track applications, and get AI feedback on scholarship
+      essays. This policy explains what data the extension collects, where it goes, and what
+      we do not do with it.</p>
+
+    <h2>TL;DR</h2>
+    <div class="tldr">
+      <ul>
+        <li><strong>We do not run user accounts.</strong> There is no sign-up, no email
+          collection, no analytics tied to your identity.</li>
+        <li><strong>Your scholarship list, profile, and saved data live on your device</strong>
+          in Chrome's local extension storage. We never see it.</li>
+        <li><strong>When you click "Get AI Feedback" on an essay, that essay is sent once to
+          our backend, which forwards it to OpenAI.</strong> It is not stored on our servers,
+          not logged, and not used to train any model.</li>
+        <li><strong>When you click an "Apply" link, you go directly to the scholarship
+          provider's site.</strong> We have no control over what they collect there — read
+          their policy.</li>
+      </ul>
+    </div>
+
+    <h2>What the extension stores on your device</h2>
+    <p>The extension uses <code>chrome.storage.local</code> (and falls back to
+      <code>localStorage</code> in a regular browser tab during development). These keys never
+      leave your machine:</p>
+    <table>
+      <thead><tr><th>Key</th><th>What it contains</th></tr></thead>
+      <tbody>
+        <tr><td><code>userProfile</code></td><td>The profile you fill in on the Profile page
+          (name, school, major, GPA, etc.). Used only to match scholarships locally.</td></tr>
+        <tr><td><code>savedScholarships</code></td><td>The IDs of scholarships you've
+          bookmarked.</td></tr>
+        <tr><td><code>appliedScholarships</code></td><td>The IDs of scholarships you've marked
+          as applied.</td></tr>
+        <tr><td><code>customScholarships</code></td><td>Any scholarships you added
+          manually.</td></tr>
+        <tr><td><code>pendingApplications</code></td><td>A short-lived record of links you
+          opened, used to prompt you on the next launch ("Did you apply?"). Cleared once you
+          answer.</td></tr>
+        <tr><td><code>savedPrompts</code></td><td>Essay prompts you've saved in the Feedback
+          page.</td></tr>
+      </tbody>
+    </table>
+    <p>You can clear all of it any time by removing the extension or by going to
+      <code>chrome://extensions/ → VivaScholar → Site access → Clear storage</code>.</p>
+
+    <h2>What we send over the network</h2>
+    <p>VivaScholar makes a small number of outbound requests:</p>
+    <ul>
+      <li><strong><code>GET /api/scholarships</code></strong> — fetches the curated scholarship
+        list from our backend at launch. This request contains no personal data; it's
+        anonymous.</li>
+      <li><strong><code>POST /api/feedback</code></strong> — only when you click "Get AI
+        Feedback." The request body contains the essay text you typed. The backend forwards it
+        to OpenAI, returns the model's response, and discards the essay. <strong>We do not
+        store, log, or persist essay contents anywhere.</strong> OpenAI's data usage is
+        governed by <a href="https://openai.com/policies/privacy-policy/">their API privacy
+        policy</a>; essay submissions through the API are not used to train OpenAI models per
+        their current terms.</li>
+      <li><strong><code>https://calendar.google.com/...</code></strong> — clicking "Add to
+        Calendar" opens Google Calendar with the deadline pre-filled. We have no Google
+        integration; this is a standard URL link.</li>
+      <li><strong>Application links</strong> — clicking "Apply" opens the scholarship
+        provider's website in a new tab. We have no relationship with those providers and no
+        visibility into what they collect.</li>
+    </ul>
+    <p>We do not run analytics, telemetry, or tracking pixels. We do not use cookies in the
+      extension itself.</p>
+
+    <h2>What we do not do</h2>
+    <ul>
+      <li>We do not sell, rent, or share user data with third parties.</li>
+      <li>We do not have user accounts, sessions, or any login system.</li>
+      <li>We do not collect IP addresses for any purpose other than transient rate limiting on
+        the feedback API (the count is in memory, not persisted, and not tied to any
+        identity).</li>
+      <li>We do not run advertising of any kind.</li>
+      <li>We do not share your profile, scholarship list, or essay drafts with anyone,
+        including scholarship providers.</li>
+    </ul>
+
+    <h2>Children's privacy</h2>
+    <p>VivaScholar is intended for high school and college students. We do not knowingly
+      collect personal information from anyone under 13. The extension stores all profile
+      information locally on the user's own device; we never receive it.</p>
+
+    <h2>Changes to this policy</h2>
+    <p>If we materially change how the extension handles data, we will update this page and bump
+      the "Last updated" date at the top. Significant changes will also be noted in the
+      extension's release notes on the Chrome Web Store.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about this policy? Email
+      <a href="mailto:fabianmedina@utexas.edu">fabianmedina@utexas.edu</a>.</p>
+    <p>For source-level review, the extension is open source at
+      <a href="https://github.com/fabianmedina23/VivaScholar">github.com/fabianmedina23/VivaScholar</a>.</p>
+
+    <footer>
+      &copy; 2026 VivaScholar. This policy applies to the VivaScholar Chrome extension only.
+    </footer>
+  </div>
+</body>
+</html>
